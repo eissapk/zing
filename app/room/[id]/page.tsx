@@ -14,6 +14,7 @@ import { isTabUnfocused, requestNotificationPermission, showChatNotification } f
 import { playJoinSound, playLeaveSound, playReceiveSound } from "@/lib/sounds";
 import type { Message } from "@/lib/types";
 import { fetcher, msgId } from "@/lib/utils";
+import { useViewportHeight } from "@/hooks/use-viewport-height";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { io, type Socket } from "socket.io-client";
 
@@ -28,6 +29,7 @@ export default function Room({ params }: { params: { id: string } }) {
 }
 
 function RoomChat({ id }: { id: string }) {
+	useViewportHeight();
 	const { ready: serverReady, failed: serverFailed, retry: retryServer } = useServerReady();
 	const [messages, setMessages] = useState<Message[]>([]);
 	const [typingUsers, setTypingUsers] = useState<{ name: string; id: number }[]>([]);
@@ -131,7 +133,7 @@ function RoomChat({ id }: { id: string }) {
 	}
 
 	return (
-		<div className="flex flex-col h-screen bg-background">
+		<div className="flex flex-col bg-background" style={{ height: "calc(var(--vh, 1vh) * 100)" }}>
 			<UsernameDialog open={showNameDialog} onSubmit={joinRoom} />
 			<Nav roomId={id} userName={userName} />
 
