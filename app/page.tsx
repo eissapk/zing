@@ -36,5 +36,4 @@ export default function Home() {
 
 export const metadata: Metadata = {
 	title: "Zing | Secure, Anonymous Chat",
-	description: "Private, encrypted conversations without revealing your identity.",
 };

@@ -1,10 +1,11 @@
-import { MessageCircle, Shield, Zap } from "lucide-react";
+import { ZingLogo } from "@/components/ZingLogo";
+import { Shield, Zap, MessageCircle } from "lucide-react";
 
 function Header() {
 	return (
 		<div className="text-center mb-12 animate-slide-up">
 			<div className="inline-flex items-center justify-center size-16 rounded-2xl bg-gradient-to-br from-violet-500 to-cyan-500 mb-6 glow-violet animate-float">
-				<MessageCircle className="size-8 text-white" />
+				<ZingLogo className="size-8 text-white" />
 			</div>
 
 			<h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-4">

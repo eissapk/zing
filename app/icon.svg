@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Zing">
   <defs>
     <linearGradient id="zing-gradient" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#8b5cf6" />
-      <stop stop-color="#06b6d4" />
+      <stop offset="0" stop-color="#8b5cf6" />
+      <stop offset="1" stop-color="#06b6d4" />
     </linearGradient>
   </defs>
   <rect width="32" height="32" rx="8" fill="url(#zing-gradient)" />
