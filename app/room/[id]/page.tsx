@@ -4,9 +4,7 @@ import ChatForm from "@/components/chat/Form";
 import MessageList from "@/components/chat/MessageList";
 import Nav from "@/components/chat/Nav";
 import UsernameDialog from "@/components/chat/UsernameDialog";
-import ServerWakeDialog from "@/components/ServerWakeDialog";
 import { WallpaperProvider, useWallpaper } from "@/components/WallpaperProvider";
-import { useServerReady } from "@/hooks/use-server-ready";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 import { initFaviconBadgeReset, setFaviconBadged } from "@/lib/favicon";
@@ -30,7 +28,6 @@ export default function Room({ params }: { params: { id: string } }) {
 
 function RoomChat({ id }: { id: string }) {
 	useViewportHeight();
-	const { ready: serverReady, failed: serverFailed, retry: retryServer } = useServerReady();
 	const [messages, setMessages] = useState<Message[]>([]);
 	const [typingUsers, setTypingUsers] = useState<{ name: string; id: number }[]>([]);
 	const [usersTypyingHint, setUsersTypyingHint] = useState<string>("");
@@ -127,10 +124,6 @@ function RoomChat({ id }: { id: string }) {
 			setUsersTypyingHint("");
 		}
 	}, [typingUsers]);
-
-	if (!serverReady) {
-		return <ServerWakeDialog open failed={serverFailed} onRetry={retryServer} />;
-	}
 
 	return (
 		<div className="flex flex-col bg-background" style={{ height: "calc(var(--vh, 1vh) * 100)" }}>
